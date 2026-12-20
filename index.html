@@ -60,7 +60,7 @@ footer h2{margin:0}
 </style>
 </head>
 <body>
-<p class="hymn"><a href="hymns/">Looking for the Sing Emmanuel hymn book? It has moved here →</a></p>
+<p class="hymn"><a href="hymns/">Looking for the hymn book? It has moved here →</a></p>
 <nav><div class="wrap"><b>Wesley</b><div><a href="#work">Work</a><a href="#also">In progress</a><a href="#contact">Contact</a></div></div></nav>
 
 <header><div class="wrap">
@@ -109,10 +109,10 @@ const projects=[
  {name:"Six Down",kind:"Game · PWA",big:true,desc:"Dominoes for four, from the double six down to double zero. Play solo against three computer players with their own personalities, or with friends on the same Wi-Fi. Six-chapter story mode, standings, achievements, installable and playable offline.",tags:["JavaScript","Node.js","Service worker","Multiplayer"],live:"https://commonfarrier.github.io/six-down/",code:"https://github.com/commonfarrier/six-down"},
  {name:"Vocal Score",kind:"Music · Web app",desc:"Sing for 15 seconds and get a score out of 100 for pitch, control and range, plus your voice type and a daily practice plan. Pitch detection (YIN) runs on the device; no audio leaves the phone.",tags:["JavaScript","Web Audio","Pitch detection","Tests"],code:"https://github.com/commonfarrier/vocal-score"},
  {name:"BP Loyalty Card",kind:"Business · Mobile + web",desc:"Loyalty programme app with customer sign-up, receipt upload, points history and an admin dashboard, packaged for mobile with Capacitor and backed by its own API.",tags:["TypeScript","React","TanStack Start","Capacitor","Cloudflare"],live:"https://bp-loyalty-card.vercel.app"},
- {name:"Sing Emmanuel",kind:"Community · Web app",desc:"A digital hymn book for a church congregation: type a hymn number and get the English and Afrikaans words instantly, with a QR code to share it.",tags:["HTML","CSS","JavaScript","JSON"],live:"hymns/"},
+ {name:"Hymn Book",kind:"Community · Web app",desc:"A digital hymn book for a church congregation: type a hymn number and get the English and Afrikaans words instantly, with a QR code to share it.",tags:["HTML","CSS","JavaScript","JSON"],live:"hymns/"},
  {name:"JM Operations",kind:"Business · Internal tool",desc:"An operations tracker for logging jobs against devices, with modal forms for adding devices and operations and a live list view.",tags:["C#",".NET","Blazor Server","Razor"],code:"https://github.com/commonfarrier/JM_Operations"}
 ];
-const also=["Bookitall","Quotation System","Choir App","Daily Reading","Teacher Calendar","Plan and Teach","OAC Management App","Knowledge Hub Manager","Tech Map Overview","Loyalty App API"];
+const also=["Bookitall","Quotation System","Choir App","Daily Reading","Teacher Calendar","Plan and Teach","Management App","Knowledge Hub Manager","Tech Map Overview","Loyalty App API"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("grid").innerHTML=projects.map(p=>`<article class="card${p.big?" big":""}">
 <span class="kind">${esc(p.kind)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
