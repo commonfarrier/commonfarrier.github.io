@@ -1,44 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="styles.css" />
-    <title>OAC Hymn Book</title>
-  </head>
-  <body>
-    <header>
-      <h1>Sing Emmanuel</h1>
-    </header>
-    <div class="container">
-      <main>
-        <section id="form-area">
-          <form id="song-form" method="get">
-            <h3>Welcome OAC Member</h3>
-            <div class="selector-box">
-              <div class="input-number">
-                <input
-                  autocomplete="off"
-                  required
-                  type="text"
-                  id="song-number"
-                  placeholder="eg... 3"
-                  min="1"
-                  max="306"
-                />
-              </div>
-              <button type="submit" id="select-button">Search</button>
-            </div>
-          </form>
-        </section>
-      </main>
-      <section id="number-container" class="hidden">
-        <h4 class="number"></h4>
-        <p class="english"></p>
-        <p class="afrikaans"></p>
-      </section>
-    </div>
-  </body>
-  <script src="script.js"></script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wesley — projects</title>
+<meta name="claude:search" content="A one-page developer portfolio listing web apps and games built and published on GitHub. Visitors scan featured project cards with tech tags and links to play or view source. Bold red poster-style hero with an illustrated domino, like a personal developer homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#141110);--ink:light-dark(#1a1614,#f3eee8);--mute:light-dark(#5d5550,#b4aaa2);--red:#e0402a;--card:light-dark(#fff,#1f1b19);--line:light-dark(#e6dfd6,#332d2a);--teal:#0f8b7e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+nav{background:var(--red);color:#fff}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px;flex-wrap:wrap}
+nav b{font-weight:900;font-size:18px}
+nav div{display:flex;gap:20px}
+nav a{text-decoration:none;font-weight:600;padding:10px 0}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+header{background:var(--red);color:#fff;padding:24px 0 64px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.02;font-weight:900;margin:0 0 20px;letter-spacing:-.02em}
+header p{font-size:18px;max-width:34em;margin:0 0 28px;opacity:.95}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;background:#fff;color:#1a1614}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn:focus-visible{outline:3px solid #1a1614;outline-offset:3px}
+header svg{width:100%;height:auto;max-height:420px}
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:36px}
+.stats div{font-size:14px;opacity:.9}
+.stats strong{display:block;font-size:32px;font-weight:900;line-height:1}
+section{padding:72px 0}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.05;font-weight:900;margin:0 0 8px;letter-spacing:-.01em}
+.lede{color:var(--mute);margin:0 0 36px;max-width:42em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.card.big{grid-column:span 2}
+@media(max-width:760px){.card.big{grid-column:auto}header .wrap{grid-template-columns:minmax(0,1fr)}header svg{max-height:240px}}
+.card h3{margin:0;font-size:24px;font-weight:900;line-height:1.1}
+.card p{margin:0;color:var(--mute)}
+.kind{font-size:13px;font-weight:600;color:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:light-dark(#f2ece4,#2a2522)}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.links a{font-weight:800;text-decoration:none;padding:10px 0;border-bottom:2px solid var(--red)}
+.links a:hover,.links a:focus-visible{color:var(--red)}
+.also{background:var(--ink);color:var(--bg)}
+.also .lede{color:inherit;opacity:.75}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:10px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);font-weight:600}
+.hymn{margin:0;background:var(--ink);color:var(--bg);text-align:center;font-size:14px;font-weight:600}.hymn a{display:block;padding:12px 16px;text-decoration:none}.hymn a:hover,.hymn a:focus-visible{text-decoration:underline}
+footer{background:var(--red);color:#fff;padding:56px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+footer h2{margin:0}
+.note{font-size:13px;opacity:.85;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){.tile{transition:transform .25s}.tile:hover{transform:rotate(-3deg) translateY(-4px)}}
+</style>
+</head>
+<body>
+<p class="hymn"><a href="hymns/">Looking for the Sing Emmanuel hymn book? It has moved here →</a></p>
+<nav><div class="wrap"><b>Wesley</b><div><a href="#work">Work</a><a href="#also">In progress</a><a href="#contact">Contact</a></div></div></nav>
+
+<header><div class="wrap">
+  <div>
+    <h1>I build web apps people actually use: games, tools and small businesses' back offices.</h1>
+    <p>Browser games, singing coaches, loyalty schemes, hymn books and operations dashboards. Phone-first, fast, and shipped.</p>
+    <div class="btns"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="https://github.com/commonfarrier">GitHub profile</a></div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <svg viewBox="0 0 420 380" role="img" aria-label="Illustration of dominoes tumbling">
+    <g class="tile" transform="rotate(-14 150 190)">
+      <rect x="70" y="40" width="150" height="290" rx="22" fill="#fff"/>
+      <line x1="90" y1="185" x2="200" y2="185" stroke="#1a1614" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#1a1614"><circle cx="110" cy="80" r="12"/><circle cx="180" cy="80" r="12"/><circle cx="110" cy="112" r="12"/><circle cx="180" cy="112" r="12"/><circle cx="110" cy="144" r="12"/><circle cx="180" cy="144" r="12"/>
+      <circle cx="110" cy="226" r="12"/><circle cx="180" cy="226" r="12"/><circle cx="110" cy="258" r="12"/><circle cx="180" cy="258" r="12"/><circle cx="110" cy="290" r="12"/><circle cx="180" cy="290" r="12"/></g>
+    </g>
+    <g class="tile" transform="rotate(12 310 210)">
+      <rect x="240" y="70" width="140" height="270" rx="20" fill="#1a1614"/>
+      <line x1="258" y1="205" x2="362" y2="205" stroke="#e0402a" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#fff"><circle cx="310" cy="137" r="12"/><circle cx="275" cy="102" r="11"/><circle cx="345" cy="172" r="11"/>
+      <circle cx="280" cy="245" r="11"/><circle cx="340" cy="245" r="11"/><circle cx="280" cy="305" r="11"/><circle cx="340" cy="305" r="11"/></g>
+    </g>
+  </svg>
+</div></header>
+
+<section id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lede">Things I have built and shipped. Each card links to the running app and the public source where there is one.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="also" id="also"><div class="wrap">
+  <h2>Also building</h2>
+  <p class="lede">Private repositories: client and personal work that isn't public yet.</p>
+  <div class="chips" id="chips"></div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div><h2>Let's build something.</h2><p class="note">Find me and all my code on GitHub.</p></div>
+  <a class="btn" href="https://github.com/commonfarrier">github.com/commonfarrier</a>
+</div></footer>
+
+<script>
+{
+const projects=[
+ {name:"Six Down",kind:"Game · PWA",big:true,desc:"Dominoes for four, from the double six down to double zero. Play solo against three computer players with their own personalities, or with friends on the same Wi-Fi. Six-chapter story mode, standings, achievements, installable and playable offline.",tags:["JavaScript","Node.js","Service worker","Multiplayer"],live:"https://commonfarrier.github.io/six-down/",code:"https://github.com/commonfarrier/six-down"},
+ {name:"Vocal Score",kind:"Music · Web app",desc:"Sing for 15 seconds and get a score out of 100 for pitch, control and range, plus your voice type and a daily practice plan. Pitch detection (YIN) runs on the device; no audio leaves the phone.",tags:["JavaScript","Web Audio","Pitch detection","Tests"],code:"https://github.com/commonfarrier/vocal-score"},
+ {name:"BP Loyalty Card",kind:"Business · Mobile + web",desc:"Loyalty programme app with customer sign-up, receipt upload, points history and an admin dashboard, packaged for mobile with Capacitor and backed by its own API.",tags:["TypeScript","React","TanStack Start","Capacitor","Cloudflare"],live:"https://bp-loyalty-card.vercel.app"},
+ {name:"Sing Emmanuel",kind:"Community · Web app",desc:"A digital hymn book for a church congregation: type a hymn number and get the English and Afrikaans words instantly, with a QR code to share it.",tags:["HTML","CSS","JavaScript","JSON"],live:"hymns/"},
+ {name:"JM Operations",kind:"Business · Internal tool",desc:"An operations tracker for logging jobs against devices, with modal forms for adding devices and operations and a live list view.",tags:["C#",".NET","Blazor Server","Razor"],code:"https://github.com/commonfarrier/JM_Operations"}
+];
+const also=["Bookitall","Quotation System","Choir App","Daily Reading","Teacher Calendar","Plan and Teach","OAC Management App","Knowledge Hub Manager","Tech Map Overview","Loyalty App API"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("grid").innerHTML=projects.map(p=>`<article class="card${p.big?" big":""}">
+<span class="kind">${esc(p.kind)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+<div class="links">${p.live?`<a href="${esc(p.live)}">Open the app →</a>`:""}${p.code?`<a href="${esc(p.code)}">Source</a>`:""}</div>
+<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div></article>`).join("");
+document.getElementById("chips").innerHTML=also.map(a=>`<span>${esc(a)}</span>`).join("");
+document.getElementById("stats").innerHTML=[[projects.length+also.length,"projects"],[projects.filter(p=>p.live).length,"live apps"],[5,"languages"]].map(([n,l])=>`<div><strong>${n}</strong>${l}</div>`).join("");
+}
+</script>
+</body>
 </html>
