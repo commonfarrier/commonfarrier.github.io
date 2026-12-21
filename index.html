@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wesley — projects</title>
-<meta name="claude:search" content="A one-page developer portfolio listing web apps and games built and published on GitHub. Visitors scan featured project cards with tech tags and links to play or view source. Bold red poster-style hero with an illustrated domino, like a personal developer homepage.">
+<meta name="claude:search" content="A one-page developer portfolio of web apps and games built in 2026. Each project shows screenshots of the running app or a short code snippet, with tech tags and links to play or view source. Bold red poster-style hero with an illustrated domino, like a personal developer homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#141110);--ink:light-dark(#1a1614,#f3eee8);--mute:light-dark(#5d5550,#b4aaa2);--red:#e0402a;--card:light-dark(#fff,#1f1b19);--line:light-dark(#e6dfd6,#332d2a);--teal:#0f8b7e}
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#141110);--ink:light-dark(#1a1614,#f3eee8);--mute:light-dark(#5d5550,#b4aaa2);--red:#e0402a;--card:light-dark(#fff,#1f1b19);--line:light-dark(#e6dfd6,#332d2a);--chip:light-dark(#f2ece4,#2a2522)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hymn{margin:0;background:var(--ink);color:var(--bg);text-align:center;font-size:14px;font-weight:600}.hymn a{display:block;padding:12px 16px;text-decoration:none}.hymn a:hover,.hymn a:focus-visible{text-decoration:underline}
 nav{background:var(--red);color:#fff}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px;flex-wrap:wrap}
 nav b{font-weight:900;font-size:18px}
@@ -22,7 +23,7 @@ nav a{text-decoration:none;font-weight:600;padding:10px 0}
 nav a:hover,nav a:focus-visible{text-decoration:underline}
 header{background:var(--red);color:#fff;padding:24px 0 64px}
 header .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
-h1{font-size:clamp(36px,6vw,64px);line-height:1.02;font-weight:900;margin:0 0 20px;letter-spacing:-.02em}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.03;font-weight:900;margin:0 0 20px;letter-spacing:-.02em}
 header p{font-size:18px;max-width:34em;margin:0 0 28px;opacity:.95}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;background:#fff;color:#1a1614}
@@ -34,39 +35,57 @@ header svg{width:100%;height:auto;max-height:420px}
 .stats strong{display:block;font-size:32px;font-weight:900;line-height:1}
 section{padding:72px 0}
 h2{font-size:clamp(28px,4vw,40px);line-height:1.05;font-weight:900;margin:0 0 8px;letter-spacing:-.01em}
-.lede{color:var(--mute);margin:0 0 36px;max-width:42em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
-.card.big{grid-column:span 2}
-@media(max-width:760px){.card.big{grid-column:auto}header .wrap{grid-template-columns:minmax(0,1fr)}header svg{max-height:240px}}
-.card h3{margin:0;font-size:24px;font-weight:900;line-height:1.1}
-.card p{margin:0;color:var(--mute)}
+.lede{color:var(--mute);margin:0 0 40px;max-width:44em}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);padding:40px 0;border-top:1px solid var(--line);align-items:start}
+.proj:first-of-type{border-top:0;padding-top:0}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}header .wrap{grid-template-columns:minmax(0,1fr)}header svg{max-height:240px}}
 .kind{font-size:13px;font-weight:600;color:var(--red)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:light-dark(#f2ece4,#2a2522)}
+.proj h3{margin:4px 0 10px;font-size:clamp(26px,3vw,32px);font-weight:900;line-height:1.05}
+.proj p{margin:0 0 14px;color:var(--mute)}
+.feats{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:6px}
+.feats li{padding-left:18px;position:relative}
+.feats li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--chip)}
 .links{display:flex;gap:18px;flex-wrap:wrap}
 .links a{font-weight:800;text-decoration:none;padding:10px 0;border-bottom:2px solid var(--red)}
 .links a:hover,.links a:focus-visible{color:var(--red)}
-.also{background:var(--ink);color:var(--bg)}
-.also .lede{color:inherit;opacity:.75}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips span{padding:10px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);font-weight:600}
-.hymn{margin:0;background:var(--ink);color:var(--bg);text-align:center;font-size:14px;font-weight:600}.hymn a{display:block;padding:12px 16px;text-decoration:none}.hymn a:hover,.hymn a:focus-visible{text-decoration:underline}
+.priv{font-size:13px;color:var(--mute)}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.strip button{flex:none;scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in;border-radius:16px}
+.strip button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.strip img{display:block;height:min(460px,110vw);width:auto;border-radius:16px;border:1px solid var(--line);background:var(--card);box-shadow:0 10px 30px -18px rgba(0,0,0,.45)}
+.strip .wide img{max-width:86vw;object-fit:cover;object-position:top left}
+.solo .wide{flex:1}.solo .wide img{width:100%;height:auto;max-width:none}
+.cap{font-size:13px;color:var(--mute);margin-top:2px}
+.nav2{display:flex;gap:8px;margin-top:6px}
+.nav2 button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px Archivo,sans-serif;cursor:pointer}
+.nav2 button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.code{background:#1d1917;color:#efe7df;border-radius:16px;overflow:hidden;border:1px solid #2e2825}
+.code .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#272220;font-size:13px;color:#b9aea5}
+.code .bar button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #4a423d;background:transparent;color:#efe7df;font:600 13px Archivo,sans-serif;cursor:pointer}
+.code pre{margin:0;padding:16px;overflow-x:auto;font:13px/1.6 "JetBrains Mono",ui-monospace,monospace;max-height:440px}
+.code .c{color:#a2968c;font-style:italic}.code .s{color:#f0a37a}.code .k{color:#ff8a73}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(10,8,7,.85)}
+dialog img{display:block;max-width:96vw;max-height:86vh;border-radius:14px}
+dialog p{color:#fff;text-align:center;margin:10px 0 0;font-size:14px}
+dialog .x{position:fixed;top:12px;right:12px;min-width:44px;min-height:44px;border-radius:999px;border:0;background:#fff;color:#1a1614;font:800 20px Archivo,sans-serif;cursor:pointer}
 footer{background:var(--red);color:#fff;padding:56px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
 footer h2{margin:0}
 .note{font-size:13px;opacity:.85;margin-top:8px}
-@media(prefers-reduced-motion:no-preference){.tile{transition:transform .25s}.tile:hover{transform:rotate(-3deg) translateY(-4px)}}
+@media(prefers-reduced-motion:no-preference){.tile{transition:transform .25s}.tile:hover{transform:rotate(-3deg) translateY(-4px)}.strip{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
 <p class="hymn"><a href="hymns/">Looking for the hymn book? It has moved here →</a></p>
-<nav><div class="wrap"><b>Wesley</b><div><a href="#work">Work</a><a href="#also">In progress</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Wesley</b><div><a href="#work">Work</a><a href="#contact">Contact</a></div></div></nav>
 
 <header><div class="wrap">
   <div>
     <h1>I build web apps people actually use: games, tools and small businesses' back offices.</h1>
-    <p>Browser games, singing coaches, loyalty schemes, hymn books and operations dashboards. Phone-first, fast, and shipped.</p>
+    <p>Everything below was built in 2026: booking and quoting systems, a loyalty scheme, a dominoes game, a singing coach and tools for teachers and field teams.</p>
     <div class="btns"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="https://github.com/commonfarrier">GitHub profile</a></div>
     <div class="stats" id="stats"></div>
   </div>
@@ -87,39 +106,189 @@ footer h2{margin:0}
 </div></header>
 
 <section id="work"><div class="wrap">
-  <h2>Selected work</h2>
-  <p class="lede">Things I have built and shipped. Each card links to the running app and the public source where there is one.</p>
-  <div class="grid" id="grid"></div>
-</div></section>
-
-<section class="also" id="also"><div class="wrap">
-  <h2>Also building</h2>
-  <p class="lede">Private repositories: client and personal work that isn't public yet.</p>
-  <div class="chips" id="chips"></div>
+  <h2>Built this year</h2>
+  <p class="lede">Every app I started in 2026, newest first. Swipe through the screenshots and tap one to see it full size. Where an app's code is private, there's a short piece of it instead.</p>
+  <div id="list"></div>
+  <p class="priv">Screenshots were taken from the apps running locally with sample data.</p>
 </div></section>
 
 <footer id="contact"><div class="wrap">
-  <div><h2>Let's build something.</h2><p class="note">Find me and all my code on GitHub.</p></div>
+  <div><h2>Let's build something.</h2><p class="note">Find me and my public code on GitHub.</p></div>
   <a class="btn" href="https://github.com/commonfarrier">github.com/commonfarrier</a>
 </div></footer>
 
+<dialog id="zoom"><button class="x" type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+
 <script>
 {
-const projects=[
- {name:"Six Down",kind:"Game · PWA",big:true,desc:"Dominoes for four, from the double six down to double zero. Play solo against three computer players with their own personalities, or with friends on the same Wi-Fi. Six-chapter story mode, standings, achievements, installable and playable offline.",tags:["JavaScript","Node.js","Service worker","Multiplayer"],live:"https://commonfarrier.github.io/six-down/",code:"https://github.com/commonfarrier/six-down"},
- {name:"Vocal Score",kind:"Music · Web app",desc:"Sing for 15 seconds and get a score out of 100 for pitch, control and range, plus your voice type and a daily practice plan. Pitch detection (YIN) runs on the device; no audio leaves the phone.",tags:["JavaScript","Web Audio","Pitch detection","Tests"],code:"https://github.com/commonfarrier/vocal-score"},
- {name:"BP Loyalty Card",kind:"Business · Mobile + web",desc:"Loyalty programme app with customer sign-up, receipt upload, points history and an admin dashboard, packaged for mobile with Capacitor and backed by its own API.",tags:["TypeScript","React","TanStack Start","Capacitor","Cloudflare"],live:"https://bp-loyalty-card.vercel.app"},
- {name:"Hymn Book",kind:"Community · Web app",desc:"A digital hymn book for a church congregation: type a hymn number and get the English and Afrikaans words instantly, with a QR code to share it.",tags:["HTML","CSS","JavaScript","JSON"],live:"hymns/"},
- {name:"JM Operations",kind:"Business · Internal tool",desc:"An operations tracker for logging jobs against devices, with modal forms for adding devices and operations and a live list view.",tags:["C#",".NET","Blazor Server","Razor"],code:"https://github.com/commonfarrier/JM_Operations"}
+const P=[
+ {id:"bookitall",name:"BookItAll",kind:"Bookings platform · Web",when:"Dec 2026",
+  desc:"Online bookings for barbers, salons and beauty studios in South Africa, so they can stop running their diary through WhatsApp.",
+  feats:["Clients book open slots from a link shared on WhatsApp or Instagram, and pay a deposit","Staff calendars, breaks, closures and a client list on the owner's phone","Invoices, subscription plans and PayFast payments"],
+  tags:["C#",".NET 10","Blazor","Fluent UI","SQL Server","EF Core","SignalR"],
+  code:{file:"Availability/SlotCalculator.cs",lang:"cs",text:String.raw`/// One step of the availability pipeline. New kinds of rule (travel time for
+/// call-out trades, arrival windows) are added without changing the calculator.
+public interface IAvailabilityRule
+{
+    IntervalSet Apply(IntervalSet window, StaffDay day);
+}
+
+/// Only while the business is open.
+public sealed class OpeningHoursRule : IAvailabilityRule
+{
+    public IntervalSet Apply(IntervalSet window, StaffDay day) =>
+        window.Intersect(day.Ranges(day.Snapshot.OpeningHours
+            .Where(h => h.Day == day.Date.DayOfWeek)
+            .Select(h => (h.Opens, h.Closes))));
+}
+
+/// Not during the staff member's breaks.
+public sealed class BreaksRule : IAvailabilityRule
+{
+    public IntervalSet Apply(IntervalSet window, StaffDay day) =>
+        window.Subtract(day.Ranges(day.Staff.Schedule
+            .Where(e => e.Kind == ScheduleEntryKind.Break && e.AppliesOn(day.Date))
+            .Select(e => (e.Start, e.End))));
+}
+
+/// Not on days the business is closed (public holidays, shutdowns).
+public sealed class ClosuresRule : IAvailabilityRule
+{
+    public IntervalSet Apply(IntervalSet window, StaffDay day) =>
+        day.Snapshot.Closures.Any(c => c.FirstDay <= day.Date && day.Date <= c.LastDay)
+            ? IntervalSet.Empty
+            : window;
+}`}},
+ {id:"six-down",name:"Six Down",kind:"Game · PWA",when:"Dec 2026",
+  desc:"Dominoes for four, from the double six down to double zero. Play against three computer players or with friends on the same Wi-Fi.",
+  feats:["Six-chapter story mode with standings and achievements","Local multiplayer through a small Node relay server","Installable and playable offline"],
+  tags:["JavaScript","Node.js","Service worker","Multiplayer"],live:"https://commonfarrier.github.io/six-down/",src:"https://github.com/commonfarrier/six-down",
+  shots:[["sd-home","Home screen"],["sd-game","Your turn at the table"],["sd-story","Story mode, chapter one"]]},
+ {id:"vocal-score",name:"Vocal Score",kind:"Music · Web app",when:"Dec 2026",
+  desc:"Sing for 15 seconds and get a score out of 100 for pitch, control and range, plus your voice type and a daily practice plan.",
+  feats:["Live pitch trace while you sing, using on-device YIN pitch detection","Score breakdown and a shareable score card","Three daily drills fitted to your range, with a streak"],
+  tags:["JavaScript","Web Audio","Pitch detection","Tests"],src:"https://github.com/commonfarrier/vocal-score",
+  shots:[["vs-sing","Singing, with the live pitch trace"],["vs-result","The score"],["vs-practice","Today's practice drills"]]},
+ {id:"docket",name:"Docket",kind:"Quoting & invoicing · Web",when:"Nov 2026",
+  desc:"One app serving two businesses: quotes, invoices and payment tracking for one, deal tracking for the other. One login, with a different role in each business.",
+  feats:["Issued quotes keep the numbers the customer saw; a change becomes a new revision","Invoices raised from accepted quotes carry the customer's PO number","PDF documents, recurring invoices and tasks"],
+  tags:["C#",".NET 10","Blazor","SQL Server","QuestPDF","Hangfire"],
+  code:{file:"Domain/Sales/Quote.cs",lang:"cs",text:String.raw`/// Recomputes every line and then the header totals. Subtotal is gross of
+/// discount so that Subtotal - DiscountTotal + TaxTotal = Total.
+public void Recalculate()
+{
+    decimal subtotal = 0m, discountTotal = 0m, taxTotal = 0m;
+    foreach (var line in Lines)
+    {
+        line.Recalculate();
+        subtotal += Money.Round(line.Quantity * line.UnitPrice);
+        discountTotal += line.Discount;
+        taxTotal += line.LineTax;
+    }
+    Subtotal = Money.Round(subtotal);
+    DiscountTotal = Money.Round(discountTotal);
+    TaxTotal = Money.Round(taxTotal);
+    Total = Money.Round(Subtotal - DiscountTotal + TaxTotal);
+}
+
+/// Numbers and freezes the quote.
+public void Issue(string quoteNumber, DateTime utcNow)
+{
+    if (Status is not QuoteStatus.Draft)
+        throw new InvalidOperationException($"Quote {Id} is {Status} and has already been issued.");
+    if (Lines.Count == 0)
+        throw new InvalidOperationException($"Quote {Id} has no lines and cannot be issued.");
+
+    Recalculate();
+    QuoteNumber = quoteNumber;
+    Status = QuoteStatus.Sent;
+    IssuedAtUtc = utcNow;
+}`}},
+ {id:"daily-reading",name:"Daily Reading",kind:"Reading app · Web",when:"Nov 2026",
+  desc:"Today's teaching from a printed reading calendar, in English or Afrikaans, with the full Bible passage. Readers share it to WhatsApp as a picture or as text.",
+  feats:["Reads the calendar straight out of the uploaded PDF","Looks up the King James passage for each reading","Admin uploads each language's calendar on its own"],
+  tags:["C#",".NET 8","Blazor","ASP.NET Core API","EF Core","PdfPig"],
+  shots:[["dr-today","Today's reading with its passage"],["dr-admin","Calendar uploads (admin)",1]]},
+ {id:"loyalty",name:"BP Loyalty Card",kind:"Loyalty programme · Mobile + API",when:"May–Aug 2026",
+  desc:"Customers scan their fuel and shop receipts to earn rewards. A .NET API reads each receipt with Azure Document Intelligence and awards points.",
+  feats:["Points, tiers and progress to the next reward","Fuel history with a monthly spend trend","Admin overview across stations, customers and receipts"],
+  tags:["TypeScript","React","TanStack Start","Capacitor","C#","ASP.NET Core","Azure AI"],live:"https://bp-loyalty-card.vercel.app",
+  shots:[["bp-dash","Member dashboard"],["bp-history","Fuel history"],["bp-admin","Admin overview"]],
+  code:{file:"Services/Loyalty/LoyaltyService.cs",lang:"cs",text:String.raw`// The balance is held in rands, not in whole points: 5c earned per litre of
+// fuel, 10c per rand spent in the shop.
+private const decimal RandsPerLitre = 0.05m;
+private const decimal RandsPerRand = 0.10m;
+
+var earned = receipt.ReceiptType switch
+{
+    ReceiptParser.FuelPurchase => receipt.TotalLiters * RandsPerLitre,
+    ReceiptParser.ConveniencePurchase => receipt.TotalAmount * RandsPerRand,
+    _ => throw new InvalidOperationException(
+        $"Receipt {receipt.Id} has unknown type '{receipt.ReceiptType}'; refusing to guess an earn rate.")
+};
+
+// Rounded to the cent, not to the rand: a 15 litre fill earns R0.77.
+var randsToAward = !alreadyEarned && receipt.TotalAmount > 0
+    ? Math.Round(earned, 2, MidpointRounding.AwayFromZero)
+    : 0m;`}},
+ {id:"jm-operations",name:"JM Operations",kind:"Manufacturing · Internal tool",when:"Jan 2026",
+  desc:"Sets up a production line: add operations in order, attach a device to each station, and see the process flow.",
+  feats:["Ordered operations with a device at each station","Process flow drawn from the list","Validation on every add and remove"],
+  tags:["C#",".NET 10","Blazor Server"],src:"https://github.com/commonfarrier/JM_Operations",
+  shots:[["jm-list","Operations and process flow",1]]},
+ {id:"plan-and-teach",name:"Plan and Teach",kind:"Teacher planner · PWA + API",when:"Jan 2026",
+  desc:"A lesson planner for teachers. Set up weekly lesson templates for each class, generate the term's calendar from them, and log what was actually taught.",
+  feats:["Month and week calendar, filtered by class and topic","Weekly templates that fill the calendar for a date range","FastAPI backend with classes, topics, templates and lesson logs"],
+  tags:["TypeScript","React","Vite","PWA","Python","FastAPI","SQLAlchemy"],
+  shots:[["pt-cal","Month calendar"],["pt-templates","Weekly lesson templates"]]},
+ {id:"tech-map",name:"Tech Map",kind:"Field service · API",when:"Jan 2026",
+  desc:"Shows where field technicians are and what they're doing. Jobs sync from ServCraft on a schedule, sites are geocoded, and each ticket's status comes from the job's timers.",
+  feats:["Scheduled sync of jobs, sites and technicians from ServCraft","Geocoding of site addresses for the map","Ticket status derived from job timers"],
+  tags:["Python","FastAPI","SQLAlchemy","PostgreSQL","APScheduler"],
+  code:{file:"app/services/servcraft_sync.py",lang:"py",text:String.raw`def derive_status_from_job(job: dict) -> TicketStatusEnum:
+    job_status = job.get("jobStatus") or {}
+    description = (job_status.get("description") or "").lower()
+
+    if job.get("isClosed") or "complete" in description:
+        return TicketStatusEnum.COMPLETED
+
+    timers = job.get("jobTimers") or []
+    if not timers:
+        return TicketStatusEnum.ASSIGNED
+
+    active = any(t.get("startTime") and not t.get("endTime") for t in timers)
+    return TicketStatusEnum.ON_SITE if active else TicketStatusEnum.LEFT_SITE`}}
 ];
-const also=["Bookitall","Quotation System","Choir App","Daily Reading","Teacher Calendar","Plan and Teach","Management App","Knowledge Hub Manager","Tech Map Overview","Loyalty App API"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("grid").innerHTML=projects.map(p=>`<article class="card${p.big?" big":""}">
-<span class="kind">${esc(p.kind)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
-<div class="links">${p.live?`<a href="${esc(p.live)}">Open the app →</a>`:""}${p.code?`<a href="${esc(p.code)}">Source</a>`:""}</div>
-<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div></article>`).join("");
-document.getElementById("chips").innerHTML=also.map(a=>`<span>${esc(a)}</span>`).join("");
-document.getElementById("stats").innerHTML=[[projects.length+also.length,"projects"],[projects.filter(p=>p.live).length,"live apps"],[5,"languages"]].map(([n,l])=>`<div><strong>${n}</strong>${l}</div>`).join("");
+const hl=(t,lang)=>esc(t).split("\n").map(l=>{
+  const m=lang==="py"?l.match(/^(\s*)(#.*)$/):l.match(/^(\s*)(\/\/.*)$/);
+  if(m)return m[1]+'<span class="c">'+m[2]+'</span>';
+  return l.replace(/(\$?&quot;.*?&quot;)/g,'<span class="s">$1</span>').replace(/\b(public|private|const|sealed|class|interface|static|void|var|return|throw|new|if|foreach|def|and|or|not|is)\b(?![^<]*<\/span>)/g,'<span class="k">$1</span>');
+}).join("\n");
+const gallery=p=>p.shots?`<div class="strip${p.shots.length<2?" solo":""}" id="s-${p.id}">${p.shots.map(([f,c,w])=>`<button type="button" class="${w?"wide":""}" data-src="shots/${f}.webp" data-cap="${esc(p.name+": "+c)}"><img src="shots/${f}.webp" alt="${esc(p.name+": "+c)}" loading="lazy"></button>`).join("")}</div>
+ <div class="cap">${p.shots.map(s=>esc(s[1])).join(" · ")}</div>
+ ${p.shots.length>1?`<div class="nav2"><button type="button" data-dir="-1" data-for="s-${p.id}" aria-label="Previous screenshot">←</button><button type="button" data-dir="1" data-for="s-${p.id}" aria-label="Next screenshot">→</button></div>`:""}`:"";
+const code=p=>p.code?`<div class="code" style="${p.shots?"margin-top:20px":""}"><div class="bar"><span>${esc(p.code.file)}</span><button type="button" data-copy="${p.id}">Copy</button></div><pre><code>${hl(p.code.text,p.code.lang)}</code></pre></div>`:"";
+document.getElementById("list").innerHTML=P.map(p=>`<article class="proj" id="${p.id}">
+ <div><span class="kind">${esc(p.kind)} · ${esc(p.when)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+ <ul class="feats">${p.feats.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+ <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+ <div class="links">${p.live?`<a href="${esc(p.live)}">Open the app →</a>`:""}${p.src?`<a href="${esc(p.src)}">Source</a>`:""}</div>
+ ${!p.src?`<p class="priv">Private repository.</p>`:""}</div>
+ <div>${gallery(p)}${code(p)}</div></article>`).join("");
+const langs=new Set(P.flatMap(p=>p.tags).filter(t=>["C#","TypeScript","JavaScript","Python"].includes(t)));
+document.getElementById("stats").innerHTML=[[P.length,"apps this year"],[P.filter(p=>p.live).length,"live apps"],[langs.size,"languages"]].map(([n,l])=>`<div><strong>${n}</strong>${l}</div>`).join("");
+const dlg=document.getElementById("zoom"),dimg=dlg.querySelector("img"),dcap=dlg.querySelector("p");
+document.addEventListener("click",e=>{
+  const s=e.target.closest(".strip button");
+  if(s){dimg.src=s.dataset.src;dimg.alt=s.dataset.cap;dcap.textContent=s.dataset.cap;dlg.showModal();return}
+  const n=e.target.closest("[data-dir]");
+  if(n){const st=document.getElementById(n.dataset.for);st.scrollBy({left:+n.dataset.dir*(st.firstElementChild.offsetWidth+14)});return}
+  const c=e.target.closest("[data-copy]");
+  if(c){const p=P.find(x=>x.id===c.dataset.copy);navigator.clipboard?.writeText(p.code.text).then(()=>{c.textContent="Copied";setTimeout(()=>c.textContent="Copy",1500)},()=>{c.textContent="Copy failed"});return}
+  if(e.target===dlg||e.target.closest(".x"))dlg.close();
+});
+document.querySelectorAll(".strip").forEach(st=>st.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();st.scrollBy({left:(e.key==="ArrowRight"?1:-1)*(st.firstElementChild.offsetWidth+14)})}}));
 }
 </script>
 </body>
